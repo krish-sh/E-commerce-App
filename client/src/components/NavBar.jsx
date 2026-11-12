@@ -1,5 +1,6 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import cartIcon from "../assets/online-shopping.png";
+import { act } from "react";
 
 const categories = [
   { label: "All", value: "" },
@@ -10,23 +11,82 @@ const categories = [
 ];
 
 const NavBar = () => {
-  const totalItems = 0; 
+  const totalItems = 0;
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const active = params.get("category") || "";
 
   return (
     <>
-    
       <header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
-        <nav className="mx-auto flex h-14 max-w-screen items-center justify-between px-4">
+        <nav
+          className="mx-auto flex h-14 max-w-screen items-center justify-between
+        md:justify-around px-4"
+        >
+          {/* button for the mobile responsive */}
           <button aria-label="Menu" className="h-11 w-11 text-2xl md:hidden">
             ☰
           </button>
 
+          {/* logo */}
           <Link to="/" className="text-xl font-bold text-black">
             One<span className="text-[#C2410C]">Pick</span>
           </Link>
 
+          {/* dropdown box for desktop  */}
+          <div className="hidden md:block">
+            <select
+              aria-label="Category"
+              value={active}
+              onChange={(e) =>
+                navigate(
+                  e.target.value
+                    ? `/products?category=${e.target.value}`
+                    : "/products",
+                )
+              }
+              className="h-10 rounded-xl border border-gray-300 bg-white px-3 text-sm"
+            >
+              <option value="" disabled>
+                Category
+              </option>
+              {categories.map((c) => (
+                <option key={c.label} value={c.value}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* desktop search bar */}
+          <div className="hidden md:block max-w-xl flex-1">
+            <form action="search">
+              <input
+                type="search"
+                aria-label="Search products"
+                placeholder="Search products"
+                className="h-11 w-full rounded-xl border border-gray-300 px-4"
+              />
+            </form>
+          </div>
+
+          {/* login and register */}
+          <div className="hidden items-center gap-2 md:flex">
+            <Link
+              to="/login"
+              className="rounded-xl bg-[#C2410C] px-4 py-2 text-white transition hover:bg-[#9A3412]"
+            >
+              Login
+            </Link>
+            <Link
+              to="/register"
+              className="rounded-xl px-4 py-2 transition hover:bg-gray-100"
+            >
+              Register
+            </Link>
+          </div>
+
+          {/* cart  */}
           <Link
             to="/cart"
             aria-label="Cart"
@@ -42,8 +102,8 @@ const NavBar = () => {
         </nav>
       </header>
 
-      
-      <div className="mx-auto max-w-screen px-4 pt-3">
+      {/* search bar for mobile and category */}
+      <div className="md:hidden mx-auto max-w-screen px-4 pt-3">
         <form role="search">
           <input
             type="search"
@@ -53,6 +113,7 @@ const NavBar = () => {
           />
         </form>
 
+        {/* category for mobile */}
         <div className="my-3 flex gap-2 overflow-x-auto pb-1">
           {categories.map((c) => (
             <Link
