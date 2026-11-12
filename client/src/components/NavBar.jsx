@@ -1,6 +1,6 @@
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import cartIcon from "../assets/online-shopping.png";
-import { act } from "react";
+import Searchfrom from "./Searchfrom.jsx";
 
 const categories = [
   { label: "All", value: "" },
@@ -29,7 +29,7 @@ const NavBar = () => {
           </button>
 
           {/* logo */}
-          <Link to="/" className="text-xl font-bold text-black">
+          <Link to="/products" className="text-xl font-bold text-black">
             One<span className="text-[#C2410C]">Pick</span>
           </Link>
 
@@ -41,8 +41,8 @@ const NavBar = () => {
               onChange={(e) =>
                 navigate(
                   e.target.value
-                    ? `/products?category=${e.target.value}`
-                    : "/products",
+                    ? `/api/products?category=${e.target.value}`
+                    : "/api/products",
                 )
               }
               className="h-10 rounded-xl border border-gray-300 bg-white px-3 text-sm"
@@ -59,16 +59,10 @@ const NavBar = () => {
           </div>
 
           {/* desktop search bar */}
-          <div className="hidden md:block max-w-xl flex-1">
-            <form action="search">
-              <input
-                type="search"
-                aria-label="Search products"
-                placeholder="Search products"
-                className="h-11 w-full rounded-xl border border-gray-300 px-4"
-              />
-            </form>
-          </div>
+          <Searchfrom
+            className="hidden max-w-xl flex-1 md:block"
+            inputClassName="h-11 w-full rounded-xl border border-gray-300 px-4"
+          />
 
           {/* login and register */}
           <div className="hidden items-center gap-2 md:flex">
@@ -104,14 +98,7 @@ const NavBar = () => {
 
       {/* search bar for mobile and category */}
       <div className="md:hidden mx-auto max-w-screen px-4 pt-3">
-        <form role="search">
-          <input
-            type="search"
-            aria-label="Search products"
-            placeholder="Search products"
-            className="h-11 w-full rounded-xl border border-gray-300 px-4"
-          />
-        </form>
+        <Searchfrom inputClassName="h-11 w-full rounded-xl border border-gray-300 px-4" />
 
         {/* category for mobile */}
         <div className="my-3 flex gap-2 overflow-x-auto pb-1">
