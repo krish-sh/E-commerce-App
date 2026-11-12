@@ -1,6 +1,8 @@
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import cartIcon from "../assets/online-shopping.png";
 import Searchfrom from "./Searchfrom.jsx";
+import MobileMenu from "./MobileMenu.jsx";
+import { useState } from "react";
 
 const categories = [
   { label: "All", value: "" },
@@ -16,6 +18,8 @@ const NavBar = () => {
   const navigate = useNavigate();
   const active = params.get("category") || "";
 
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
@@ -24,12 +28,18 @@ const NavBar = () => {
         md:justify-around px-4"
         >
           {/* button for the mobile responsive */}
-          <button aria-label="Menu" className="h-11 w-11 text-2xl md:hidden">
+          <button
+            aria-label="Open Menu"
+            className="h-11 w-11 text-2xl md:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen(true)}
+          >
             ☰
           </button>
 
           {/* logo */}
-          <Link to="/products" className="text-xl font-bold text-black">
+          <Link to="/" className="text-xl font-bold text-black">
             One<span className="text-[#C2410C]">Pick</span>
           </Link>
 
@@ -41,8 +51,8 @@ const NavBar = () => {
               onChange={(e) =>
                 navigate(
                   e.target.value
-                    ? `/api/products?category=${e.target.value}`
-                    : "/api/products",
+                    ? `/products?category=${e.target.value}`
+                    : "/products",
                 )
               }
               className="h-10 rounded-xl border border-gray-300 bg-white px-3 text-sm"
@@ -95,6 +105,13 @@ const NavBar = () => {
           </Link>
         </nav>
       </header>
+
+      <MobileMenu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        categories={categories}
+        active={active}
+      />
 
       {/* search bar for mobile and category */}
       <div className="md:hidden mx-auto max-w-screen px-4 pt-3">

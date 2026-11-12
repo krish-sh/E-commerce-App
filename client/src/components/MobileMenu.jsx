@@ -1,0 +1,98 @@
+    import React, { useEffect } from "react";
+    import { Link, useLocation } from "react-router-dom";
+
+    const MobileMenu = ({ open, onClose, categories, active }) => {
+    const { pathname, search } = useLocation();
+
+    useEffect(() => {
+        onClose();
+    }, [pathname, search]);
+
+    useEffect(() => {
+        if (!open) return;
+
+        const onKey = (e) => e.key === "Escape" && onClose();
+        document.addEventListener("keydown", onKey);
+        document.body.style.overflow = "hidden";
+
+        return () => {
+        document.removeEventListener("keydown", onKey);
+        document.body.style.overflow = "";
+        };
+    }, [open, onClose]);
+    return (
+        <div className="md:hidden">
+        <div
+            onClick={onClose}
+            className={`fixed inset-0 z-[60] bg-black/40 transition-opacity duration-300 ${
+            open ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+        />
+        <aside
+            id="mobile-menu"
+            aria-hidden={!open}
+            className={`fixed inset-y-0 left-0 z-[60] flex w-72 max-w-[85%] flex-col overflow-y-auto bg-white shadow-xl transition-[transform,visibility] duration-300 ${
+            open ? "visible translate-x-0" : "invisible -translate-x-full"
+            }`}
+        >
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-gray-200 px-4">
+            <Link to="/" className="text-xl font-bold text-black">
+                One<span className="text-[#C2410C]">Pick</span>
+            </Link>
+            <button
+                onClick={onClose}
+                aria-label="Close menu"
+                className="h-11 w-11 text-2xl"
+            >
+                ✕
+            </button>
+            </div>
+
+            <div className="flex gap-2 border-b border-gray-200 p-4">
+            <Link
+                to="/login"
+                className="flex h-11 flex-1 items-center justify-center rounded-xl bg-[#C2410C] text-white"
+            >
+                Login
+            </Link>
+            <Link
+                to="/register"
+                className="flex h-11 flex-1 items-center justify-center rounded-xl border border-gray-300"
+            >
+                Register
+            </Link>
+            </div>
+
+            <nav aria-label="Categories" className="p-2">
+            <p className="px-2 pb-1 pt-2 text-xs font-semibold tracking-widest text-gray-500">
+                SHOP
+            </p>
+            {categories.map((c) => (
+                <Link
+                key={c.label}
+                to={c.value ? `/products?category=${c.value}` : "/products"}
+                className={`flex min-h-11 items-center rounded-lg px-2 ${
+                    active === c.value
+                    ? "bg-gray-100 font-semibold text-black"
+                    : "text-gray-700"
+                }`}
+                >
+                {c.label === "All" ? "All products" : c.label}
+                </Link>
+            ))}
+            </nav>
+
+            <div className="mt-auto border-t border-gray-200 p-2">
+            <Link
+                to="/cart"
+                className="flex min-h-11 items-center px-2 text-gray-700"
+            >
+                Cart
+            </Link>
+            </div>
+        </aside>
+        </div>
+    );
+    };
+
+    export default MobileMenu;
