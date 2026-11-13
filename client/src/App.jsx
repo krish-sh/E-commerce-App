@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Product from "./layout/Product.jsx";
 import Register from "./components/Register.jsx";
 import { Toaster } from "react-hot-toast";
+import Login from "./components/Login.jsx";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
 
       <Routes>
         <Route path="/register" element={<Register />} />
+        <Route path="/Login" element={<Login />} />
       </Routes>
 
       <Toaster position="top-center" reverseOrder={false} />
