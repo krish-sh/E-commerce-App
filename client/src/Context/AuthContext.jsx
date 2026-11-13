@@ -35,7 +35,7 @@ export function AuthProvider({ children }) {
       const { data } = await api.post("/api/user/register", Credential);
       localStorage.setItem("token", data.token);
       setToken(data.token);
-      setUser(data.user);
+      setUser(data.userResponse);
     } catch (error) {
       setError(error.response?.data?.message || "Registered failed");
       throw error;
@@ -48,7 +48,7 @@ export function AuthProvider({ children }) {
       const { data } = await api.post("/api/user/login", Credential);
       localStorage.setItem("token", data.token);
       setToken(data.token);
-      setUser(data.user);
+      setUser(data.userResponse);
     } catch (error) {
       setError(error.response?.data?.message || "Login failed");
       throw error;

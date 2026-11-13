@@ -3,6 +3,8 @@ import cartIcon from "../assets/online-shopping.png";
 import Searchfrom from "./Searchfrom.jsx";
 import MobileMenu from "./MobileMenu.jsx";
 import { useState } from "react";
+import { useAuth } from "../Context/AuthContext.jsx";
+import toast from "react-hot-toast";
 
 const categories = [
   { label: "All", value: "" },
@@ -13,12 +15,19 @@ const categories = [
 ];
 
 const NavBar = () => {
+  const { user, logout, loading } = useAuth();
   const totalItems = 0;
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const active = params.get("category") || "";
 
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleLogout = async () => {
+    await logout();
+    toast.success("Logged Out");
+    navigate("/login");
+  };
 
   return (
     <>
@@ -76,18 +85,34 @@ const NavBar = () => {
 
           {/* login and register */}
           <div className="hidden items-center gap-2 md:flex">
-            <Link
-              to="/login"
-              className="rounded-xl bg-[#C2410C] px-4 py-2 text-white transition hover:bg-[#9A3412]"
-            >
-              Login
-            </Link>
-            <Link
-              to="/register"
-              className="rounded-xl px-4 py-2 transition hover:bg-gray-100"
-            >
-              Register
-            </Link>
+            {loading ? null : user ? (
+              <>
+                <span className="px-2 text-sm text-gray-700">
+                  Hi, {user.name}
+                </span>
+                <button
+                  onClick={handleLogout}
+                  className="rounded-xl border border-gray-300 px-4 py-2 transition hover:bg-gray-100"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="rounded-xl bg-[#C2410C] px-4 py-2 text-white transition hover:bg-[#9A3412]"
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/register"
+                  className="rounded-xl px-4 py-2 transition hover:bg-gray-100"
+                >
+                  Register
+                </Link>
+              </>
+            )}
           </div>
 
           {/* cart  */}
