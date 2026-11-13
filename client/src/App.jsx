@@ -1,12 +1,21 @@
-import Footer from "./components/Footer.jsx";
-import NavBar from "./components/NavBar.jsx";
+import { Routes, Route } from "react-router-dom";
+import Product from "./layout/Product.jsx";
+import Register from "./components/Register.jsx";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   return (
     <div className="bg-[#FAFAF7]">
-      <NavBar />
+      <Routes>
+        <Route path="/" element={<Product />} />
+        <Route path="/products" element={<Product />} />
+      </Routes>
 
-      <Footer />
+      <Routes>
+        <Route path="/register" element={<Register />} />
+      </Routes>
+
+      <Toaster position="top-center" reverseOrder={false} />
     </div>
   );
 }
