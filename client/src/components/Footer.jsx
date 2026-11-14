@@ -5,10 +5,10 @@ const groups = [
     title: "SHOP",
     links: [
       { label: "All products", to: "/products" },
-      { label: "Shoes", to: "/products?category=shoes" },
-      { label: "Electronics", to: "/products?category=electronics" },
-      { label: "Clothing", to: "/products?category=clothing" },
-      { label: "Books", to: "/products?category=books" },
+      { label: "Shoes", to: "/products?category=Footwear" },
+      { label: "Electronics", to: "/products?category=Electronics" },
+      { label: "Clothing", to: "/products?category=Fashion" },
+      { label: "Watches", to: "/products?category=Watches" },
     ],
   },
   {

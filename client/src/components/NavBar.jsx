@@ -8,10 +8,16 @@ import toast from "react-hot-toast";
 
 const categories = [
   { label: "All", value: "" },
-  { label: "Shoes", value: "shoes" },
-  { label: "Electronics", value: "electronics" },
-  { label: "Clothing", value: "clothing" },
+  { label: "Shoes", value: "Footwear" },
+  { label: "Electronics", value: "Electronics" },
+  { label: "Bags", value: "Bags" },
+  { label: "Watches", value: "Watches" },
+  { label: "Clothing", value: "Fashion" },
+  { label: "Accessories", value: "Accessories" },
   { label: "Books", value: "books" },
+  { label: "Home Use", value: "Home" },
+  { label: "Gaming", value: "Gaming" },
+  { label: "Sports", value: "Sports" },
 ];
 
 const NavBar = () => {
