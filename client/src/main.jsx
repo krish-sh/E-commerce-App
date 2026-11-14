@@ -10,9 +10,9 @@ createRoot(document.getElementById("root")).render(
   <StrictMode>
     <AuthProvider>
       <BrowserRouter>
-        <PageLoadingProvider>
+        
           <App />
-        </PageLoadingProvider>
+        
       </BrowserRouter>
     </AuthProvider>
   </StrictMode>,

@@ -1,6 +1,6 @@
 const block = "bg-gray-200 motion-safe:animate-pulse";
 
-const NavBarSkeleton = () => (
+const NavbarSkeleton = () => (
   <>
     <header
       aria-hidden="true"
@@ -33,4 +33,4 @@ const NavBarSkeleton = () => (
   </>
 );
 
-export default NavBarSkeleton;
+export default NavbarSkeleton;

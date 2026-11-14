@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
 import ProductsCard from "./ProductsCard";
 import { useSearchParams } from "react-router-dom";
 import api from "../api/axios";
 import ProductCardSkeleton from "./ProductSkeleton.jsx";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { usePageLoading } from "../Context/PageLoadingContext.jsx";
 
 const LIMIT = 12;
 const Products = () => {
@@ -16,6 +17,12 @@ const Products = () => {
   const search = params.get("search") || "";
   const category = params.get("category") || "";
   const page = Math.max(parseInt(params.get("page")) || 1, 1);
+  const { setPageLoading } = usePageLoading();
+
+  useLayoutEffect(() => {
+    setPageLoading(true);
+    return () => setPageLoading(false);
+  }, []);
 
   const goToPage = (newPage) => {
     const next = new URLSearchParams(params);
@@ -37,15 +44,17 @@ const Products = () => {
         if (!cancelled) {
           setProducts(res.data.products);
           setTotal(res.data.total);
-          setTotalPages(res.data.totalPages)
-
+          setTotalPages(res.data.totalPages);
         }
       } catch (error) {
         if (!cancelled) {
           setError(error.response?.data?.message || "Could not load products");
         }
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+          setPageLoading(false);
+        }
       }
     };
 

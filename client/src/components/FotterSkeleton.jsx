@@ -1,6 +1,6 @@
 const block = "bg-white/10 motion-safe:animate-pulse";
 
-const FooterSkeleton = () => (
+const FotterSkeleton = () => (
   <footer aria-hidden="true" className="bg-[#17171A]">
     <div className="mx-auto max-w-7xl px-4 pt-8 md:px-6 md:pt-12">
       <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-[1.6fr_1fr_1fr_1fr] md:gap-8">
@@ -25,4 +25,4 @@ const FooterSkeleton = () => (
   </footer>
 );
 
-export default FooterSkeleton;
+export default FotterSkeleton;

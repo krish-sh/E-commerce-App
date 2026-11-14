@@ -2,19 +2,20 @@ import { Outlet } from "react-router-dom";
 import NavBar from "../components/NavBar.jsx";
 import Footer from "../components/Footer.jsx";
 import { usePageLoading } from "../Context/PageLoadingContext.jsx";
-import NavBarSkeleton from "../components/NavbarSkeleton.jsx";
-import FooterSkeleton from "../components/FotterSkeleton.jsx";
+import FotterSkeleton from "../components/FotterSkeleton.jsx";
+import NavbarSkeleton from "../components/NavbarSkeleton.jsx";
+import Products from "../components/Products.jsx";
 
 const Product = () => {
   const { pageLoading } = usePageLoading();
 
   return (
     <div className="flex min-h-screen flex-col">
-      {pageLoading ? <NavBarSkeleton /> : <NavBar />}
+      {pageLoading ? <NavbarSkeleton /> : <NavBar />}
       <main className="flex-1">
-        <Outlet />
+        <Products />
       </main>
-      {pageLoading ? <FooterSkeleton /> : <Footer />}
+      {pageLoading ? <FotterSkeleton /> : <Footer />}
     </div>
   );
 };
