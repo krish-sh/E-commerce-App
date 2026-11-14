@@ -1,0 +1,113 @@
+import React, { useEffect, useState } from "react";
+import ProductsCard from "./ProductsCard";
+import { useSearchParams } from "react-router-dom";
+import api from "../api/axios";
+import ProductCardSkeleton from "./ProductSkeleton.jsx";
+
+const LIMIT = 12;
+const Products = () => {
+  const [params, setParams] = useSearchParams();
+  const [products, setProducts] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [totalPages, setTotalPages] = useState(1);
+
+  const search = params.get("search") || "";
+  const category = params.get("category") || "";
+  const page = Math.max(parseInt(params.get("page")) || 1, 1);
+
+  const goToPage = (newPage) => {
+    const next = new URLSearchParams(params);
+    next.set("page", newPage);
+    setParams(next);
+    window.scroll({ top: 0, behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const fetchProducts = async () => {
+      setLoading(true);
+      setError("");
+      try {
+        const res = await api.get("/api/products", {
+          params: { search, category, page, limit: LIMIT },
+        });
+        if (!cancelled) {
+          setProducts(res.data.products);
+          setTotal(res.data.total);
+          setTotalPages(res.data.totalPages)
+
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setError(error.response?.data?.message || "Could not load products");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    fetchProducts();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [search, category, page]);
+
+  if (error) return <p className="p-4 text-red-700">{error}</p>;
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-4">
+      {search && !loading && (
+        <p className="pb-3 text-sm text-gray-600">
+          {total} results for "{search}"
+        </p>
+      )}
+
+      {!loading && products.length === 0 ? (
+        <p className="py-10 text-center">No products found.</p>
+      ) : (
+        <div
+          aria-busy={loading}
+          className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-5 xl:grid-cols-6"
+        >
+          {loading
+            ? Array.from({ length: LIMIT }).map((_, i) => (
+                <ProductCardSkeleton key={i} />
+              ))
+            : products.map((p) => <ProductsCard key={p._id} product={p} />)}
+        </div>
+      )}
+      {totalPages > 1 && (
+        <nav
+          aria-label="Pagination"
+          className="mt-6 flex items-center justify-center gap-3 pb-6"
+        >
+          <button
+            onClick={() => goToPage(page - 1)}
+            disabled={page <= 1}
+            className="h-11 rounded-xl border border-gray-300 px-4 text-sm disabled:cursor-not-allowed disabled:opacity-40 md:h-10"
+          >
+            Prev
+          </button>
+
+          <span className="text-sm text-gray-700">
+            Page {page} of {totalPages}
+          </span>
+
+          <button
+            onClick={() => goToPage(page + 1)}
+            disabled={page >= totalPages}
+            className="h-11 rounded-xl border border-gray-300 px-4 text-sm disabled:cursor-not-allowed disabled:opacity-40 md:h-10"
+          >
+            Next
+          </button>
+        </nav>
+      )}
+    </div>
+  );
+};
+
+export default Products;
