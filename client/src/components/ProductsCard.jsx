@@ -22,7 +22,6 @@ const ProductsCard = ({ product, onAddToCart }) => {
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white md:rounded-lg md:transition md:hover:shadow-md">
       <Link to={`/products/${_id}`} className="group block">
-        {/* square on mobile, a shorter 4:3 image on desktop */}
         <div className="relative aspect-square overflow-hidden bg-gray-100 md:aspect-[4/3]">
           <img
             src={image}
