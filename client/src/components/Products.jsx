@@ -4,6 +4,7 @@ import api from "../api/axios";
 import ProductCardSkeleton from "./ProductSkeleton.jsx";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { usePageLoading } from "../Context/PageLoadingContext.jsx";
+import useAddToCart from "../hooks/AddToCart.jsx";
 
 const LIMIT = 12;
 const Products = () => {
@@ -18,6 +19,7 @@ const Products = () => {
   const category = params.get("category") || "";
   const page = Math.max(parseInt(params.get("page")) || 1, 1);
   const { setPageLoading } = usePageLoading();
+  const addToCart = useAddToCart();
 
   useLayoutEffect(() => {
     setPageLoading(true);
@@ -86,7 +88,9 @@ const Products = () => {
             ? Array.from({ length: LIMIT }).map((_, i) => (
                 <ProductCardSkeleton key={i} />
               ))
-            : products.map((p) => <ProductsCard key={p._id} product={p} />)}
+            : products.map((p) => (
+                <ProductsCard key={p._id} product={p} onAddToCart={addToCart} />
+              ))}
         </div>
       )}
       {totalPages > 1 && (

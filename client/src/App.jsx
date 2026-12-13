@@ -6,7 +6,7 @@ import Login from "./components/Login.jsx";
 import PublicRoute from "./components/PublicRoute.jsx";
 import ProtectedRoutes from "./components/ProtectedRoutes.jsx";
 import { PageLoadingProvider } from "./Context/PageLoadingContext.jsx";
-import Products from "./components/Products.jsx";
+import ProductDetails from "./components/ProductDetails.jsx";
 
 function App() {
   return (
@@ -15,6 +15,7 @@ function App() {
         <Routes element={<Product />}>
           <Route path="/" element={<Product />} />
           <Route path="/products" element={<Product />} />
+          <Route path="/products/:id" element={<ProductDetails />} />
         </Routes>
 
         <Routes>

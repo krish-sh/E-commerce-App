@@ -3,7 +3,7 @@ import api from "../api/axios";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../Context/AuthContext";
 
-const AddToCart = () => {
+const useAddToCart = () => {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
 
@@ -25,4 +25,4 @@ const AddToCart = () => {
   };
 };
 
-export default AddToCart;
+export default useAddToCart;
