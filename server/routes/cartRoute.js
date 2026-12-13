@@ -10,8 +10,8 @@ import tokenVerify from "../middleware/verifyToken.js";
 const cartRouter = express.Router();
 
 cartRouter.post("/add-item/", tokenVerify, addItem);
-cartRouter.post("/update-quantity", tokenVerify, updateQuantity);
+cartRouter.patch("/update-quantity", tokenVerify, updateQuantity);
 cartRouter.get("/", tokenVerify, getCart);
-cartRouter.post("/delete-product/:id", tokenVerify, removeItem);
+cartRouter.delete("/delete-product/:productId", tokenVerify, removeItem);
 
 export default cartRouter;

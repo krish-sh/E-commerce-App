@@ -61,7 +61,7 @@ const ProductsCard = ({ product, onAddToCart }) => {
           disabled={outOfStock || adding}
           className="h-11 w-full rounded-xl bg-[#C2410C] text-sm font-semibold text-white transition hover:bg-[#9A3412] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500 md:h-9 md:rounded-lg"
         >
-          {outOfStock ? "Unavailable" : adding ? "Adding..." : "Add to cart"}
+          {outOfStock ? "Unavailable" : adding ? "Added" : "Add to cart"}
         </button>
       </div>
     </article>

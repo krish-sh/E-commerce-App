@@ -82,11 +82,13 @@ const updateQuantity = async (req, res) => {
 
   const items = cart.items.filter((i) => i.product);
   const total = items.reduce((sum, i) => sum + i.product.price * quantity, 0);
+  const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
 
   res.status(200).json({
     success: true,
     message: "Quantity updated in cart",
     total,
+    totalItems,
     items,
   });
 };
@@ -124,7 +126,7 @@ const getCart = async (req, res) => {
 };
 
 const removeItem = async (req, res) => {
-  const { productId } = req.body;
+  const { productId } = req.params;
   const userId = req.user.id;
 
   const cart = await cartModel.findOne({ user: userId });
