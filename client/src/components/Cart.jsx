@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import api from "../api/axios";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
 import CartItemCard from "./CartItemCard";
 import CartItemSkeleton from "./CartSkeleton";
+import { useCart } from "../Context/CartContext";
 
 const formatPrice = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
 const pulse = "bg-gray-200 motion-safe:animate-pulse";
@@ -19,8 +20,26 @@ const normalizeCart = (data) => {
 
 const Cart = () => {
   const [cart, setCart] = useState({ items: [], total: 0, totalItems: 0 });
+  const [order, setOrder] = useState({ items: [] });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const { syncCart } = useCart();
+
+  const handleCheckout = async () => {
+    // setLoading(true);
+    // setError("");
+    // try {
+    //   const res = await api.get("/api/order/place");
+    //   setOrder(res.data.items);
+    //   setCart({ items: [], total: 0, totalItems: 0 });
+    //   toast.success("Order Placed");
+    // } catch (error) {
+    //   setError(error || "Order is not placed");
+    // } finally {
+    //   setLoading(false);
+    // }
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -66,6 +85,7 @@ const Cart = () => {
           totalItems: res.data.totalItems,
         }),
       );
+      syncCart(res.data);
     } catch (err) {
       toast.error(err.response?.data?.message || "Could not update cart");
     }
@@ -81,6 +101,7 @@ const Cart = () => {
           totalItems: res.data.totalItems,
         }),
       );
+      syncCart(res.data);
       toast.success("Item removed");
     } catch (err) {
       toast.error(err.response?.data?.message || "Could not remove item");
@@ -180,7 +201,7 @@ const Cart = () => {
                 <button
                   type="button"
                   disabled={hasStockProblem}
-                  onClick={() => toast("Checkout is coming soon")}
+                  onClick={handleCheckout()}
                   className="mt-4 h-12 w-full rounded-xl bg-[#C2410C] font-semibold text-white transition hover:bg-[#9A3412] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
                 >
                   Checkout

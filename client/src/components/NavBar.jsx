@@ -5,6 +5,7 @@ import MobileMenu from "./MobileMenu.jsx";
 import { useState } from "react";
 import { useAuth } from "../Context/AuthContext.jsx";
 import toast from "react-hot-toast";
+import { useCart } from "../Context/CartContext.jsx";
 
 const categories = [
   { label: "All", value: "" },
@@ -28,6 +29,7 @@ const NavBar = () => {
   const active = params.get("category") || "";
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const { cartCount } = useCart();
 
   const handleLogout = async () => {
     await logout();
@@ -124,13 +126,13 @@ const NavBar = () => {
           {/* cart  */}
           <Link
             to="/cart"
-            aria-label="Cart"
+            aria-label={cartCount > 0 ? `Cart, ${cartCount} items` : "Cart"}
             className="relative flex h-11 w-11 items-center justify-center"
           >
             <img src={cartIcon} alt="" className="h-7 w-7" />
-            {totalItems > 0 && (
-              <span className="absolute right-0 top-1 flex h-18px min-w-18px items-center justify-center rounded-full bg-[#C2410C] px-1 text-[11px] font-semibold text-white">
-                {totalItems > 99 ? "99+" : totalItems}
+            {cartCount > 0 && (
+              <span className="absolute right-0 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#C2410C] px-1 text-[11px] font-semibold text-white">
+                {cartCount > 99 ? "99+" : cartCount}
               </span>
             )}
           </Link>

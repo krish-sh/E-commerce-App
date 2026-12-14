@@ -5,15 +5,16 @@ import App from "./App.jsx";
 import { AuthProvider } from "./Context/AuthContext.jsx";
 import { BrowserRouter } from "react-router-dom";
 import { PageLoadingProvider } from "./Context/PageLoadingContext.jsx";
+import { CartProvider } from "./Context/CartContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <AuthProvider>
-      <BrowserRouter>
-        
+    <BrowserRouter>
+      <AuthProvider>
+        <CartProvider>
           <App />
-        
-      </BrowserRouter>
-    </AuthProvider>
+        </CartProvider>
+      </AuthProvider>
+    </BrowserRouter>
   </StrictMode>,
 );
