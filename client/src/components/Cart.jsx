@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../api/axios";
 import toast from "react-hot-toast";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import CartItemCard from "./CartItemCard";
 import CartItemSkeleton from "./CartSkeleton";
 import { useCart } from "../Context/CartContext";
@@ -20,25 +20,27 @@ const normalizeCart = (data) => {
 
 const Cart = () => {
   const [cart, setCart] = useState({ items: [], total: 0, totalItems: 0 });
-  const [order, setOrder] = useState({ items: [] });
+  const [placing, setPlacing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const navigate = useNavigate();
   const { syncCart } = useCart();
 
   const handleCheckout = async () => {
-    // setLoading(true);
-    // setError("");
-    // try {
-    //   const res = await api.get("/api/order/place");
-    //   setOrder(res.data.items);
-    //   setCart({ items: [], total: 0, totalItems: 0 });
-    //   toast.success("Order Placed");
-    // } catch (error) {
-    //   setError(error || "Order is not placed");
-    // } finally {
-    //   setLoading(false);
-    // }
+    if (placing || hasStockProblem) return;
+    setPlacing(true);
+    try {
+      const res = await api.post("/api/order/place");
+      setCart({ items: [], total: 0, totalItems: 0 });
+      syncCart({ items: [] });
+      toast.success("Order Placed");
+      navigate("/orders");
+    } catch (error) {
+      setError(error || "Order is not placed");
+    } finally {
+      setPlacing(false);
+    }
   };
 
   useEffect(() => {
@@ -104,7 +106,7 @@ const Cart = () => {
       syncCart(res.data);
       toast.success("Item removed");
     } catch (err) {
-      toast.error(err.response?.data?.message || "Could not remove item");
+      console.error(err.response?.data?.message || "Could not remove item");
     }
   };
 
@@ -120,8 +122,18 @@ const Cart = () => {
     (i) => i.quantity > i.product.quantity,
   );
 
+  const backlink = (
+    <Link
+      to="/products"
+      className="mb-4 inline-block text-sm text-gray-600 hover:text-black"
+    >
+      ← Back to products
+    </Link>
+  );
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-4 md:py-6">
+      {backlink}
       <h1 className="mb-4 text-2xl font-bold text-gray-900">
         Your cart
         {!loading && cart.totalItems > 0 && (
@@ -144,6 +156,14 @@ const Cart = () => {
           >
             Browse products
           </Link>
+          <div>
+            <Link
+              to="/orders"
+              className="mt-5 inline-flex h-11 items-center rounded-xl bg-[#C2410C] px-6 font-semibold text-white transition hover:bg-[#9A3412]"
+            >
+              My orders
+            </Link>
+          </div>
         </div>
       ) : (
         <div className="grid gap-4 lg:grid-cols-[1fr_320px] lg:items-start lg:gap-6">
@@ -201,7 +221,7 @@ const Cart = () => {
                 <button
                   type="button"
                   disabled={hasStockProblem}
-                  onClick={handleCheckout()}
+                  onClick={handleCheckout}
                   className="mt-4 h-12 w-full rounded-xl bg-[#C2410C] font-semibold text-white transition hover:bg-[#9A3412] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
                 >
                   Checkout
@@ -212,6 +232,12 @@ const Cart = () => {
                   className="mt-3 block text-center text-sm text-gray-600 hover:text-black"
                 >
                   Continue shopping
+                </Link>
+                <Link
+                  to="/orders"
+                  className="mt-3 block text-center text-sm text-gray-600 hover:text-black"
+                >
+                  My orders
                 </Link>
               </>
             )}

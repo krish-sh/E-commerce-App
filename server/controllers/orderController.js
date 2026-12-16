@@ -84,7 +84,7 @@ const orderHistory = async (req, res) => {
     .sort({ createdAt: -1 })
     .populate("items.productId", "name image price");
   if (!history) {
-    throw new ApiError(404, "Order hostory not found");
+    throw new ApiError(404, "Order history not found");
   }
 
   res.status(200).json({

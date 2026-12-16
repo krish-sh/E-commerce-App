@@ -21,6 +21,8 @@ export function CartProvider({ children }) {
   const { user } = useAuth();
   const [cartCount, setCountCart] = useState(0);
 
+  const loggedIn = !!user;
+
   const syncCart = useCallback((data) => {
     setCountCart(countItems(data?.items));
   }, []);
@@ -37,7 +39,7 @@ export function CartProvider({ children }) {
   useEffect(() => {
     if (user) refreshCart();
     else setCountCart(0);
-  }, [user?.id, refreshCart]);
+  }, [loggedIn, refreshCart]);
 
   return (
     <CartContext.Provider value={{ cartCount, refreshCart, syncCart }}>

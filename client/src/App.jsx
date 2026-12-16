@@ -8,6 +8,7 @@ import ProtectedRoutes from "./components/ProtectedRoutes.jsx";
 import { PageLoadingProvider } from "./Context/PageLoadingContext.jsx";
 import ProductDetails from "./components/ProductDetails.jsx";
 import Cart from "./components/Cart.jsx";
+import Orders from "./components/Orders.jsx";
 
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
         <Routes>
           <Route element={<ProtectedRoutes />}>
             <Route path="/cart" element={<Cart />} />
+            <Route path="/orders" element={<Orders />} />
           </Route>
         </Routes>
 
