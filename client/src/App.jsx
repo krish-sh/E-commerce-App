@@ -4,17 +4,21 @@ import Register from "./components/Register.jsx";
 import { Toaster } from "react-hot-toast";
 import Login from "./components/Login.jsx";
 import PublicRoute from "./components/PublicRoute.jsx";
-import ProtectedRoutes from "./components/ProtectedRoutes.jsx";
+import {
+  ProtectedRoutes,
+  AdminProtectedRoute,
+} from "./components/ProtectedRoutes.jsx";
 import { PageLoadingProvider } from "./Context/PageLoadingContext.jsx";
 import ProductDetails from "./components/ProductDetails.jsx";
 import Cart from "./components/Cart.jsx";
 import Orders from "./components/Orders.jsx";
+import Admin from "./layout/Admin.jsx";
 
 function App() {
   return (
     <PageLoadingProvider>
       <div className="bg-[#FAFAF7]">
-        <Routes element={<Product />}>
+        <Routes>
           <Route path="/" element={<Product />} />
           <Route path="/products" element={<Product />} />
           <Route path="/products/:id" element={<ProductDetails />} />
@@ -35,8 +39,8 @@ function App() {
         </Routes>
 
         <Routes>
-          <Route element={<ProtectedRoutes adminOnly />}>
-            <Route path="/admin" />
+          <Route element={<AdminProtectedRoute adminOnly />}>
+            <Route path="/admin" element={<Admin />} />
           </Route>
         </Routes>
 

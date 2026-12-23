@@ -1,12 +1,21 @@
-import { Outlet } from "react-router-dom";
 import NavBar from "../components/NavBar.jsx";
 import Footer from "../components/Footer.jsx";
 import { usePageLoading } from "../Context/PageLoadingContext.jsx";
 import FotterSkeleton from "../components/FotterSkeleton.jsx";
 import NavbarSkeleton from "../components/NavbarSkeleton.jsx";
 import Products from "../components/Products.jsx";
+import { useAuth } from "../Context/AuthContext.jsx";
+import { Navigate } from "react-router-dom";
 
 const Product = () => {
+  const { user, loading } = useAuth();
+
+  if (loading) return null;
+
+  if (user.role === "admin") {
+    return <Navigate to={"/admin"} replace />;
+  }
+
   const { pageLoading } = usePageLoading();
 
   return (
