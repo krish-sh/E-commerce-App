@@ -1,12 +1,16 @@
 import ProductModel from "../models/ProductModel.js";
 import { ApiError } from "../utils/apiError.js";
 import mongoose from "mongoose";
+import { uploadImage } from "../config/cloudinary.js";
 
 const addProducts = async (req, res) => {
-  const { name, description, price, category, quantity, image } = req.body;
-  if (!name || !description || !price || !category || !quantity || !image) {
+  const { name, description, price, category, quantity } = req.body;
+  if (!name || !description || !price || !category || !quantity) {
     throw new ApiError(400, "Please provide all the feilds");
   }
+  if (!req.file) throw new ApiError(400, "Product image is required");
+
+  const uploaded = await uploadImage(req.file.buffer);
 
   const product = await ProductModel.create({
     name,
@@ -14,7 +18,8 @@ const addProducts = async (req, res) => {
     price,
     quantity,
     category,
-    image,
+    image: uploaded.secure_url,
+    imagePublicId: uploaded.public_id,
   });
 
   res.status(200).json({

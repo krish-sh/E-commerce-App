@@ -14,6 +14,7 @@ import {
   stockChangeSchema,
   updateProductSchema,
 } from "../validator/product.schema.js";
+import upload from "../middleware/multer.js";
 
 const product = express.Router();
 
@@ -21,6 +22,7 @@ product.post(
   "/addProduct",
   tokenVerify,
   isAdmin,
+  upload.single("image"),
   validator(createProductSchema),
   addProducts,
 );
@@ -29,6 +31,7 @@ product.patch(
   "/updateProduct/:id",
   tokenVerify,
   isAdmin,
+
   validator(updateProductSchema),
   editProduct,
 );

@@ -4,6 +4,7 @@ import MobileMenu from "./MobileMenu.jsx";
 import { useState } from "react";
 import { useAuth } from "../Context/AuthContext.jsx";
 import toast from "react-hot-toast";
+import AddProduct from "../hooks/AddItems.jsx";
 
 const categories = [
   { label: "All", value: "" },
@@ -27,6 +28,7 @@ const AdminNavbar = () => {
   const active = params.get("category") || "";
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [OpenAddItems, setOpenAddItems] = useState(false);
 
   const handleLogout = async () => {
     await logout();
@@ -87,6 +89,13 @@ const AdminNavbar = () => {
             className="hidden max-w-xl flex-1 md:block"
             inputClassName="h-11 w-full rounded-xl border border-gray-300 px-4"
           />
+          {/* add button */}
+          <button
+            onClick={() => setOpenAddItems((prev) => !prev)}
+            className="flex h-11 shrink-0 items-center gap-2 rounded-xl bg-[#C2410C] px-4 text-sm font-semibold text-white transition hover:bg-[#9A3412]"
+          >
+            + Add Item
+          </button>
 
           {/* login and register */}
           <div className="hidden items-center gap-2 md:flex">
@@ -150,6 +159,8 @@ const AdminNavbar = () => {
           ))}
         </div>
       </div>
+
+      {OpenAddItems && <AddProduct />}
     </>
   );
 };
