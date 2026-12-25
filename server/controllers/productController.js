@@ -5,7 +5,7 @@ import { uploadImage } from "../config/cloudinary.js";
 
 const addProducts = async (req, res) => {
   const { name, description, price, category, quantity } = req.body;
-  if (!name || !description || !price || !category || !quantity) {
+  if (!name || !price || !category || !quantity) {
     throw new ApiError(400, "Please provide all the feilds");
   }
   if (!req.file) throw new ApiError(400, "Product image is required");

@@ -28,10 +28,13 @@ const productSchema = new mongoose.Schema(
       min: [0, "Price cannot be in negative"],
       default: 0,
     },
-    // image: {
-    // type: String,
-    // required: [true, "image is required"],
-    // },
+    image: {
+      type: String,
+      required: [true, "image is required"],
+    },
+    imagePublicId: {
+      type: String,
+    },
   },
   {
     timestamps: true,

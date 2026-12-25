@@ -1,7 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import api from "../api/axios";
 import ProductCardSkeleton from "./ProductSkeleton.jsx";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState, useCallback } from "react";
 import { usePageLoading } from "../Context/PageLoadingContext.jsx";
 import AdminProductCard from "./AdminProductCard.jsx";
 
@@ -18,6 +18,25 @@ const AdminProducts = () => {
   const category = params.get("category") || "";
   const page = Math.max(parseInt(params.get("page")) || 1, 1);
   const { setPageLoading } = usePageLoading();
+
+  const fetchProducts = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await api.get("/api/products", {
+        params: { search, category, page, limit: LIMIT },
+      });
+
+      setProducts(res.data.products);
+      setTotal(res.data.total);
+      setTotalPages(res.data.totalPages);
+    } catch (error) {
+      setError(error.response?.data?.message || "Could not load products");
+    } finally {
+      setLoading(false);
+      setPageLoading(false);
+    }
+  }, [search, category, page, setPageLoading]);
 
   const editing = async (_id, updateData) => {
     let cancelled = false;
@@ -82,38 +101,18 @@ const AdminProducts = () => {
   };
 
   useEffect(() => {
-    let cancelled = false;
-
-    const fetchProducts = async () => {
-      setLoading(true);
-      setError("");
-      try {
-        const res = await api.get("/api/products", {
-          params: { search, category, page, limit: LIMIT },
-        });
-        if (!cancelled) {
-          setProducts(res.data.products);
-          setTotal(res.data.total);
-          setTotalPages(res.data.totalPages);
-        }
-      } catch (error) {
-        if (!cancelled) {
-          setError(error.response?.data?.message || "Could not load products");
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-          setPageLoading(false);
-        }
-      }
-    };
-
     fetchProducts();
 
-    return () => {
-      cancelled = true;
+    const handleProductAdded = () => {
+      fetchProducts();
     };
-  }, [search, category, page]);
+
+    window.addEventListener("products-updated", handleProductAdded);
+
+    return () => {
+      window.removeEventListener("products-updated", handleProductAdded);
+    };
+  }, [fetchProducts]);
 
   if (error) return <p className="p-4 text-red-700">{error}</p>;
 

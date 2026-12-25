@@ -1,18 +1,13 @@
-import crypto from "crypto";
 import multer from "multer";
+import { ApiError } from "../utils/apiError.js";
 
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, "/tmp/my-uploads");
-  },
-  filename: function (req, file, cb) {
-    crypto.randomBytes(16, function (err, raw) {
-      if (err) return cb(err);
-      cb(null, file.fieldname + "-" + raw.toString("hex"));
-    });
-  },
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB
+  fileFilter: (req, file, cb) =>
+    file.mimetype.startsWith("image/")
+      ? cb(null, true)
+      : cb(new ApiError(400, "Only image files are allowed")),
 });
-
-const upload = multer({ storage: storage });
 
 export default upload;
