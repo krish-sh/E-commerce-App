@@ -13,6 +13,7 @@ import ProductDetails from "./components/ProductDetails.jsx";
 import Cart from "./components/Cart.jsx";
 import Orders from "./components/Orders.jsx";
 import Admin from "./layout/Admin.jsx";
+import AdminOrders from "./components/AdminOrders.jsx";
 
 function App() {
   return (
@@ -41,6 +42,7 @@ function App() {
         <Routes>
           <Route element={<AdminProtectedRoute adminOnly />}>
             <Route path="/admin" element={<Admin />} />
+            <Route path="/admin/orders" element={<AdminOrders />} />
           </Route>
         </Routes>
 

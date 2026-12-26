@@ -111,10 +111,15 @@ const MobileMenu = ({ open, onClose, categories, active }) => {
 
         <div className="mt-auto border-t border-gray-200 p-2">
           <Link
-            to="/cart"
-            className="flex min-h-11 items-center px-2 text-gray-700"
+            to="/admin/orders"
+            className={`flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium transition ${
+              pathname === "/admin/orders"
+                ? "bg-orange-50 text-[#C2410C]"
+                : "text-gray-700 hover:bg-gray-100"
+            }`}
           >
-            Cart
+            <span>📦</span>
+            Orders
           </Link>
         </div>
       </aside>

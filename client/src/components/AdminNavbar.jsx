@@ -106,7 +106,7 @@ const AdminNavbar = () => {
                 </span>
                 <button
                   onClick={handleLogout}
-                  className="rounded-xl border border-gray-300 px-4 py-2 transition hover:bg-gray-100"
+                  className="flex h-11 shrink-0 items-center gap-2 rounded-xl border border-gray-300 px-4 text-sm font-semibold text-gray-700 transition hover:border-[#C2410C] hover:bg-orange-50 hover:text-[#C2410C]"
                 >
                   Logout
                 </button>
@@ -127,6 +127,16 @@ const AdminNavbar = () => {
                 </Link>
               </>
             )}
+          </div>
+          {/* Orders button */}
+          <div className="hidden items-center gap-2 md:flex">
+            <Link
+              to="/admin/orders"
+              className="flex h-11 shrink-0 items-center gap-2 rounded-xl border border-gray-300 px-4 text-sm font-semibold text-gray-700 transition hover:border-[#C2410C] hover:bg-orange-50 hover:text-[#C2410C]"
+            >
+              <span>📦</span>
+              Orders
+            </Link>
           </div>
         </nav>
       </header>

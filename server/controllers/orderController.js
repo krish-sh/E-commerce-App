@@ -127,41 +127,54 @@ const updateStatus = async (req, res) => {
   const { id } = req.params;
   const { status } = req.body;
 
-  const orderStatus = [
-    "pending",
-    "confirmed",
-    "shipped",
-    "delivered",
-    "cancelled",
-  ];
+  const allowedTransitions = {
+    pending: ["confirmed", "cancelled"],
+    confirmed: ["shipped", "cancelled"],
+    shipped: ["delivered"],
+    delivered: [],
+    cancelled: [],
+  };
+
+  const validStatuses = Object.keys(allowedTransitions);
 
   if (!id) {
-    throw new ApiError(400, "order not found");
+    throw new ApiError(400, "Order ID is required");
   }
 
-  if (!status || !orderStatus.includes(status)) {
+  if (!status || !validStatuses.includes(status)) {
     throw new ApiError(
       400,
-      `Order must be from one of this: ${orderStatus.join(", ")}`,
+      `Status must be one of: ${validStatuses.join(", ")}`,
     );
   }
 
-  const update = await OrderModel.findById(id);
-  if (!update) {
-    throw new ApiError(404, "Order id not found");
+  const order = await OrderModel.findById(id);
+
+  if (!order) {
+    throw new ApiError(404, "Order not found");
   }
 
-  if (["delivered", "cancelled"].includes(update.status)) {
-    throw new ApiError(400, `Order is already ${update.status}`);
+  const allowedNextStatuses = allowedTransitions[order.status];
+
+  if (!allowedNextStatuses?.includes(status)) {
+    throw new ApiError(
+      400,
+      `Cannot change order status from ${order.status} to ${status}`,
+    );
   }
 
-  update.status = status;
-  await update.save();
+  order.status = status;
+  await order.save();
+
+  // Return populated product and customer details.
+  const updatedOrder = await OrderModel.findById(order._id)
+    .populate("user", "name email")
+    .populate("items.productId", "name image category price");
 
   return res.status(200).json({
     success: true,
-    message: "Order status updated",
-    update,
+    message: "Order status updated successfully",
+    order: updatedOrder,
   });
 };
 

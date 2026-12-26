@@ -31,7 +31,6 @@ product.patch(
   "/updateProduct/:id",
   tokenVerify,
   isAdmin,
-
   validator(updateProductSchema),
   editProduct,
 );
