@@ -20,6 +20,8 @@ const categories = [
   { label: "Sports", value: "Sports" },
 ];
 
+const BASE = "/admin";
+
 const AdminNavbar = () => {
   const { user, logout, loading } = useAuth();
   const totalItems = 0;
@@ -66,9 +68,7 @@ const AdminNavbar = () => {
               value={active}
               onChange={(e) =>
                 navigate(
-                  e.target.value
-                    ? `/products?category=${e.target.value}`
-                    : "/products",
+                  e.target.value ? `${BASE}?category=${e.target.value}` : BASE,
                 )
               }
               className="h-10 rounded-xl border border-gray-300 bg-white px-3 text-sm"
@@ -86,6 +86,7 @@ const AdminNavbar = () => {
 
           {/* desktop search bar */}
           <Searchfrom
+            basePath={BASE}
             className="hidden max-w-xl flex-1 md:block"
             inputClassName="h-11 w-full rounded-xl border border-gray-300 px-4"
           />
@@ -94,7 +95,7 @@ const AdminNavbar = () => {
             onClick={() => setOpenAddItems((prev) => !prev)}
             className="flex h-11 shrink-0 items-center gap-2 rounded-xl bg-[#C2410C] px-4 text-sm font-semibold text-white transition hover:bg-[#9A3412]"
           >
-            + Add Item
+            {OpenAddItems ? "✕ Close" : "+ Add Item"}
           </button>
 
           {/* login and register */}
@@ -142,6 +143,7 @@ const AdminNavbar = () => {
       </header>
 
       <MobileMenu
+        basePath={BASE}
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         categories={categories}
@@ -150,14 +152,17 @@ const AdminNavbar = () => {
 
       {/* search bar for mobile and category */}
       <div className="md:hidden mx-auto max-w-screen px-4 pt-3">
-        <Searchfrom inputClassName="h-11 w-full rounded-xl border border-gray-300 px-4" />
+        <Searchfrom
+          basePath={BASE}
+          inputClassName="h-11 w-full rounded-xl border border-gray-300 px-4"
+        />
 
         {/* category for mobile */}
         <div className="my-3 flex gap-2 overflow-x-auto pb-1">
           {categories.map((c) => (
             <Link
               key={c.label}
-              to={c.value ? `/products?category=${c.value}` : "/products"}
+              to={c.value ? `${BASE}?category=${c.value}` : BASE}
               className={`flex h-11 shrink-0 items-center rounded-full border px-4 text-sm ${
                 active === c.value
                   ? "border-black bg-black text-white"
@@ -170,7 +175,7 @@ const AdminNavbar = () => {
         </div>
       </div>
 
-      {OpenAddItems && <AddProduct />}
+      {OpenAddItems && <AddProduct onClose={() => setOpenAddItems(false)} />}
     </>
   );
 };

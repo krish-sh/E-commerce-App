@@ -5,6 +5,8 @@ import { useEffect, useLayoutEffect, useState, useCallback } from "react";
 import { usePageLoading } from "../Context/PageLoadingContext.jsx";
 import AdminProductCard from "./AdminProductCard.jsx";
 
+
+
 const LIMIT = 12;
 const AdminProducts = () => {
   const [params, setParams] = useSearchParams();
@@ -80,6 +82,7 @@ const AdminProducts = () => {
           next.set("page", String(page - 1));
           setParams(next);
         }
+        await fetchProducts();
       }
     } catch (error) {
       setError(error.response?.data?.message || "Product cannot be deleted");

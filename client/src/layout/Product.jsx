@@ -1,32 +1,31 @@
-import NavBar from "../components/NavBar.jsx";
-import Footer from "../components/Footer.jsx";
-import { usePageLoading } from "../Context/PageLoadingContext.jsx";
-import FotterSkeleton from "../components/FotterSkeleton.jsx";
-import NavbarSkeleton from "../components/NavbarSkeleton.jsx";
-import Products from "../components/Products.jsx";
-import { useAuth } from "../Context/AuthContext.jsx";
-import { Navigate } from "react-router-dom";
+  import NavBar from "../components/NavBar.jsx";
+  import Footer from "../components/Footer.jsx";
+  import { usePageLoading } from "../Context/PageLoadingContext.jsx";
+  import FotterSkeleton from "../components/FotterSkeleton.jsx";
+  import NavbarSkeleton from "../components/NavbarSkeleton.jsx";
+  import Products from "../components/Products.jsx";
+  import { useAuth } from "../Context/AuthContext.jsx";
+  import { Navigate } from "react-router-dom";
 
-const Product = () => {
-  const { user, loading } = useAuth();
+  const Product = () => {
+    const { user, loading } = useAuth();
+    const { pageLoading } = usePageLoading();
 
-  if (loading) return null;
+    if (loading) return null;
 
-  if (user.role === "admin") {
-    return <Navigate to={"/admin"} replace />;
-  }
+    if (user.role === "admin") {
+      return <Navigate to={"/admin"} replace />;
+    }
 
-  const { pageLoading } = usePageLoading();
+    return (
+      <div className="flex min-h-screen flex-col">
+        {pageLoading ? <NavbarSkeleton /> : <NavBar />}
+        <main className="flex-1">
+          <Products />
+        </main>
+        {pageLoading ? <FotterSkeleton /> : <Footer />}
+      </div>
+    );
+  };
 
-  return (
-    <div className="flex min-h-screen flex-col">
-      {pageLoading ? <NavbarSkeleton /> : <NavBar />}
-      <main className="flex-1">
-        <Products />
-      </main>
-      {pageLoading ? <FotterSkeleton /> : <Footer />}
-    </div>
-  );
-};
-
-export default Product;
+  export default Product;

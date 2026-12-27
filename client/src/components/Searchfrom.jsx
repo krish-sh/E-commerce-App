@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-const SearchForm = ({ className = "", inputClassName = "" }) => {
+const SearchForm = ({
+  className = "",
+  inputClassName = "",
+  basePath = "/products",
+}) => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [text, setText] = useState(params.get("search") || "");
@@ -22,7 +26,7 @@ const SearchForm = ({ className = "", inputClassName = "" }) => {
     if (category) next.set("category", category);
 
     const qs = next.toString();
-    navigate(qs ? `/products?${qs}` : "/products");
+    navigate(qs ? `${basePath}?${qs}` : basePath);
   };
 
   return (

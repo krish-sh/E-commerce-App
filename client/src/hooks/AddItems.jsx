@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../api/axios";
+import toast from "react-hot-toast";
 
 const categories = [
   "Footwear",
@@ -14,7 +15,7 @@ const categories = [
   "Sports",
 ];
 
-const AddProduct = () => {
+const AddProduct = ({ onClose }) => {
   const [formData, setFormData] = useState({
     name: "",
     description: "",
@@ -88,8 +89,9 @@ const AddProduct = () => {
       const response = await api.post("/admin/addProduct", data);
       window.dispatchEvent(new Event("products-updated"));
       setSuccess(response.data.message || "Product added successfully!");
-
+      toast.success(response.data.message || "Product added successfully!");
       resetForm();
+      onClose?.();
     } catch (error) {
       console.error("Add product error:", error);
       setError(error.response?.data?.message || "Item couldn't be added");

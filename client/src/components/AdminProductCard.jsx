@@ -1,5 +1,19 @@
 import { useState } from "react";
 
+const categories = [
+  { label: "All", value: "" },
+  { label: "Shoes", value: "Footwear" },
+  { label: "Electronics", value: "Electronics" },
+  { label: "Bags", value: "Bags" },
+  { label: "Watches", value: "Watches" },
+  { label: "Clothing", value: "Fashion" },
+  { label: "Accessories", value: "Accessories" },
+  { label: "Books", value: "books" },
+  { label: "Home Use", value: "Home" },
+  { label: "Gaming", value: "Gaming" },
+  { label: "Sports", value: "Sports" },
+];
+
 const formatPrice = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
 const AdminProductCard = ({ product, onEditProduct, onDeleteProduct }) => {
   const { _id, name, price, category, quantity, image } = product;
@@ -174,13 +188,24 @@ const AdminProductCard = ({ product, onEditProduct, onDeleteProduct }) => {
                 <label className="mb-1 block text-sm font-medium text-gray-700">
                   Category
                 </label>
-                <input
-                  type="text"
+                <select
                   name="category"
                   value={editData.category}
                   onChange={handleEditChange}
                   className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-orange-500"
-                />
+                >
+                  <option value="" disabled>
+                    Select category
+                  </option>
+
+                  {categories
+                    .filter((category) => category.value !== "")
+                    .map((category) => (
+                      <option key={category.value} value={category.value}>
+                        {category.label}
+                      </option>
+                    ))}
+                </select>
               </div>
 
               {/* Quantity */}
