@@ -4,9 +4,6 @@ A full-stack e-commerce web app built with the MERN stack. Customers can browse 
 
 The UI is mobile first: cards and a drawer menu on phones, a full navbar and tables on larger screens.
 
-> **Live demo:** _add your link here_
-> **Screenshots:** _add 3 or 4 images here (home, product page, cart, admin dashboard)_
-
 ---
 
 ## Features
